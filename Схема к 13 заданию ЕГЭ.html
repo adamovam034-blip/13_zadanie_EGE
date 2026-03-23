@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ЕГЭ-теория: НЕ и НИ с частями речи | интерактивная схема</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fbf5e8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 180, 140, 0.1) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            font-family: 'Segoe UI', 'Roboto', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* главный контейнер — стиль "скетч-блокнот" */
+        .sketch-card {
+            max-width: 1300px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1), 0 0 0 1px #f0e2ce, inset 0 1px 4px rgba(255, 250, 230, 0.9);
+            padding: 2rem 1.8rem 1.8rem;
+            transition: all 0.2s;
+            border: 1px solid #e9d7bb;
+            position: relative;
+        }
+
+        /* скетч-обводка */
+        .sketch-card::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            border: 1px dashed #e0caa0;
+            border-radius: 38px;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #3a2c1e;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-family: 'Segoe UI', 'Caveat', cursive;
+        }
+
+        .title-badge {
+            background: #f0e2cf;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #7a5c3a;
+            letter-spacing: normal;
+            font-family: monospace;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #9b7b54;
+            border-left: 4px solid #dbb66c;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        /* сетка схемы — 6 ключевых элементов */
+        .schema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin: 2rem 0 2rem;
+        }
+
+        /* карточка-элемент в стиле скетч-иллюстрации */
+        .rule-card {
+            background: #fefaf2;
+            border-radius: 2rem;
+            padding: 1.4rem 1.2rem 1.2rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1.5px solid #eedbbc;
+            box-shadow: 0 5px 0 #e6d4b5;
+            position: relative;
+            backdrop-filter: blur(1px);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08), 0 2px 0 #e6d4b5;
+            border-color: #dbbc87;
+            background: #fffcf4;
+        }
+
+        .rule-card.active-card {
+            border: 2px solid #e2a53c;
+            background: #fff9ef;
+            box-shadow: 0 8px 18px rgba(226, 165, 60, 0.15);
+        }
+
+        /* иконка SVG + заголовок */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            border-bottom: 2px dotted #ecdcaa;
+            padding-bottom: 0.6rem;
+        }
+
+        .card-header svg {
+            flex-shrink: 0;
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.05));
+        }
+
+        .card-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #5d3e25;
+            letter-spacing: -0.2px;
+        }
+
+        .short-desc {
+            font-size: 0.9rem;
+            color: #6f543a;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-mini {
+            font-family: 'Courier New', monospace;
+            background: #f3ecdd;
+            border-radius: 28px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            display: inline-block;
+            color: #b4672c;
+            margin-top: 0.5rem;
+        }
+
+        /* информационная панель (пояснение) */
+        .info-panel {
+            background: #fff6e8;
+            border-radius: 36px;
+            padding: 1.4rem 1.8rem;
+            margin-top: 1rem;
+            border-left: 8px solid #e7b874;
+            transition: 0.15s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05), inset 0 1px 0 #fffcf0;
+        }
+
+        .info-panel h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #b4652a;
+            margin-bottom: 0.5rem;
+            font-family: 'Caveat', monospace;
+        }
+
+        .info-panel .rule-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3a2a19;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid #e1b068;
+            padding-left: 12px;
+        }
+
+        .info-content {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #2c241a;
+        }
+
+        .info-content ul, .info-content p {
+            margin: 0.7rem 0;
+        }
+
+        .info-content li {
+            margin-left: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-example {
+            background: #efe3cf;
+            padding: 0.5rem 1rem;
+            border-radius: 28px;
+            font-family: monospace;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #2d5720;
+        }
+
+        .close-hint {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #b3926c;
+            margin-top: 0.6rem;
+            border-top: 1px dashed #eedbbc;
+            padding-top: 0.5rem;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #bc9a6b;
+            border-top: 1px solid #eedbc0;
+            padding-top: 1.2rem;
+            font-family: monospace;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 1rem; }
+            .sketch-card { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            .card-header h3 { font-size: 1.1rem; }
+            .info-panel { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="sketch-card">
+    <h1>
+        📘 НЕ и НИ с частями речи
+        <span class="title-badge">ЕГЭ-теория · 11 класс</span>
+    </h1>
+    <div class="subhead">✏️ кликни на любую карточку — появится краткое правило с примерами ✨ (нажми вне карточки, чтобы закрыть)</div>
+
+    <!-- 6 ключевых элементов схемы -->
+    <div class="schema-grid" id="rulesGrid"></div>
+
+    <!-- панель для вывода пояснений -->
+    <div id="infoPanel" class="info-panel">
+        <h4>📌 выберите элемент</h4>
+        <div class="rule-title">Правило из схемы</div>
+        <div class="info-content">
+            <p>Кликните на одну из цветных карточек, чтобы увидеть правило, условия слитного / раздельного написания, а также примеры из реальных заданий ЕГЭ.</p>
+            <p>🎯 Подготовка к заданию №13 (орфография).</p>
+        </div>
+        <div class="close-hint">▼ нажмите на пустое место вне карточки, чтобы свернуть</div>
+    </div>
+    <footer>Учебный проект для 11 класса | Тема: НЕ и НИ с разными частями речи | по материалам кодификатора ЕГЭ</footer>
+</div>
+
+<script>
+    // ===================== ДАННЫЕ ДЛЯ 6 КЛЮЧЕВЫХ КАТЕГОРИЙ =====================
+    // На основе загруженного файла, адаптировано для 11 класса
+    const categories = [
+        {
+            id: 1,
+            title: "Слова, которые без НЕ не употребляются",
+            short: "глаголы, прилагательные, существительные, которые не существуют без НЕ-",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="#C28A4E"/><path d="M12 4c-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8-3.59-8-8-8zm0 12h-2v-2h2v2zm0-4h-2V7h2v5z" fill="#F5BC7A"/></svg>`,
+            fullRule: {
+                title: "Слова-исключения: без НЕ не живут",
+                explanation: `📌 НЕ пишется слитно, если слово не употребляется без НЕ. 
+                • Глаголы: ненавидеть, негодовать, невзлюбить, несдобровать.
+                • Прилагательные и существительные: невежа, нелепый, ненастный, небрежный, невзрачный, недоумение.
+                • Наречия: неизбежно, невольно.
+                ⚠️ Запомни: нездоровится (НО: не поздоровится пишется раздельно).
+                🔹 Примеры: 
+                - Он меня откровенно ненавидел.
+                - Это было нелепое происшествие.
+                - На лице застыло недоумение.`,
+                examples: ["ненавидеть", "негодовать", "нелепый", "небрежный", "нельзя"]
+            }
+        },
+        {
+            id: 2,
+            title: "Существительные, прилагательные, наречия на -О/-Е",
+            short: "слитно/раздельно: синоним, противопоставление, усиление",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" fill="#D29448"/></svg>`,
+            fullRule: {
+                title: "НЕ с существительными, прилагательными, наречиями на -О/-Е",
+                explanation: `📌 СЛИТНО, если:
+                1) Можно заменить синонимом без НЕ: неправда → ложь, нелегкий → трудный.
+                2) Есть слова меры и степени (очень, крайне, весьма, совершенно, почти): весьма неглупый, очень неинтересно.
+                3) С относительными и притяжательными прилагательными (нет синонимов): незолотое кольцо, неотцов дом.
+
+                📌 РАЗДЕЛЬНО, если:
+                1) Есть противопоставление с союзом А: не правда, а ложь; не весело, а грустно.
+                2) Усиление отрицания: далеко не простой, отнюдь не аккуратно, вовсе не глупый.
+                3) Краткие прилагательные в роли сказуемого: не должен, не рад, не способен, не готов.
+                
+                🔹 Примеры: неширокая, но глубокая река (союз НО — слитно). Это не широкий, а узкий ручей (А — раздельно).`,
+                examples: ["неправда (ложь)", "нелегкий (трудный)", "далеко не глупый", "не должен молчать"]
+            }
+        },
+        {
+            id: 3,
+            title: "НЕ с глаголами и деепричастиями. НЕДО- / НЕ ДО-",
+            short: "раздельно почти всегда, кроме слов-исключений и приставки НЕДО-",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4h-3.5z" fill="#D6862E"/></svg>`,
+            fullRule: {
+                title: "Глаголы, деепричастия, приставка НЕДО-",
+                explanation: `📌 С глаголами и деепричастиями НЕ пишется раздельно (кроме слов без НЕ):
+                • Раздельно: не читал, не зная, не был, не спеша.
+                • Слитно (исключения): ненавидеть, негодовать, недоумевать, невзлюбить, нездоровится.
+
+                🔥 Важно: приставка НЕДО- (значение «мало», недостаточность) пишется слитно: недоедать (голодать), недосмотреть (упустить), недолюбливать.
+                А НЕ ДО (незавершённость) — раздельно: не доел суп, не досмотрел фильм.
+
+                🔹 Примеры: 
+                - Он недоспал (спал мало). 
+                - Я не досмотрел кино до конца (можно досмотреть позже). 
+                - Ненавижу ложь (без НЕ не бывает).`,
+                examples: ["ненавидеть", "недоедать (антоним переедать)", "не дочитать книгу"]
+            }
+        },
+        {
+            id: 4,
+            title: "Причастия: полные и краткие",
+            short: "одиночные причастия слитно, с зависимыми словами — раздельно",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="#C48C42"/><circle cx="12" cy="12" r="8" fill="#FFD58C"/><path d="M12 8v4l3 3" stroke="#9B5E2C" stroke-width="1.2"/></svg>`,
+            fullRule: {
+                title: "НЕ с причастиями (полные и краткие)",
+                explanation: `📌 Полные причастия:
+                • Слитно: если нет зависимых слов: непрочитанная книга, ненавидящий взгляд (слово без НЕ не употребляется).
+                • Раздельно: если есть зависимые слова: не прочитанная мной книга, ещё не написанный роман.
+                • Раздельно при противопоставлении с А: не написанный, а напечатанный текст.
+
+                📌 Краткие причастия ВСЕГДА пишутся раздельно: уроки не выучены, задача не решена, письмо не отправлено.
+
+                🔹 Примеры: 
+                - незамеченная ошибка (одиночное причастие) 
+                - не замеченная учителем ошибка (зависимое слово)
+                - решение не принято (краткое → раздельно)`,
+                examples: ["невыученное правило", "не замеченный никем", "задание не выполнено"]
+            }
+        },
+        {
+            id: 5,
+            title: "Местоимения, наречия не на -О/-Е, числительные",
+            short: "отрицательные/неопределенные местоимения, наречия без -О/-Е",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16v2H4V6zm2-4h12v2H6V2zm16 8H2v12h20V10zm-2 10H4v-8h16v8z" fill="#C37E3A"/><circle cx="12" cy="15" r="1.5" fill="#F3D382"/></svg>`,
+            fullRule: {
+                title: "НЕ и НИ с местоимениями, наречиями, числительными",
+                explanation: `📌 Слитно:
+                • Отрицательные и неопределённые местоимения без предлога: некто, нечто, никто, ничто, некоторый, несколько.
+                • Наречия: негде, некуда, некогда, нигде, никогда (под ударением НЕ, без ударения НИ).
+
+                📌 Раздельно:
+                • Если между частицей и местоимением есть предлог: не у кого, ни с кем, не о чем.
+                • С остальными местоимениями: не я, не ваш, не каждый.
+                • С числительными всегда раздельно: не два, не пятый.
+                • С наречиями не на -О/-Е: не здесь, не по-дружески.
+
+                🔹 Примеры: некого спросить (слитно, без предлога), не у кого спросить (раздельно, предлог).`,
+                examples: ["некто", "не у кого", "не здесь", "нисколько", "не пять"]
+            }
+        },
+        {
+            id: 6,
+            title: "НЕ и НИ: различие и устойчивые обороты",
+            short: "когда НЕ, а когда НИ? Усиление, двойное отрицание, фразеологизмы",
+            icon: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2z" fill="#E2A448" stroke="#B2591A" stroke-width="0.8"/></svg>`,
+            fullRule: {
+                title: "Разграничение НЕ и НИ: ключевые правила",
+                explanation: `📌 НЕ (отрицание):
+                1) Придаёт отрицательный смысл: Не буду спорить.
+                2) В восклицательных/вопросительных предложениях: Кто не любит отдых?
+                3) Двойное отрицание = утверждение: не мог не прийти = пришёл.
+
+                📌 НИ (усиление отрицания):
+                1) Усиливает отрицание при НЕ или НЕТ: Нет ни души. Не сказал ни слова.
+                2) В придаточных предложениях (усиливает утверждение): Куда ни посмотрю — везде друзья.
+                3) В устойчивых оборотах (без запятой): ни свет ни заря, ни рыба ни мясо, ни жив ни мёртв, во что бы то ни стало.
+
+                🔹 Примеры: 
+                - Он не мог ни думать, ни говорить. (усиление)
+                - Как ни старался, ничего не вышло.
+                - Он ни разу не опоздал.`,
+                examples: ["ни жив ни мёртв", "не мог не знать", "где бы то ни было"]
+            }
+        }
+    ];
+
+    // Элементы DOM
+    const gridContainer = document.getElementById('rulesGrid');
+    const infoPanel = document.getElementById('infoPanel');
+
+    // Функция рендеринга карточек
+    function renderCards() {
+        gridContainer.innerHTML = '';
+        categories.forEach(cat => {
+            const card = document.createElement('div');
+            card.className = 'rule-card';
+            card.setAttribute('data-id', cat.id);
+            card.innerHTML = `
+                <div class="card-header">
+                    ${cat.icon}
+                    <h3>${cat.title}</h3>
+                </div>
+                <div class="short-desc">${cat.short}</div>
+                <div class="example-mini">📖 ${cat.fullRule.examples.slice(0,2).join(' · ')}</div>
+            `;
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();   // чтобы не сработал document сразу
+                showInfoForCategory(cat);
+                // добавить визуальную активность
+                document.querySelectorAll('.rule-card').forEach(c => c.classList.remove('active-card'));
+                card.classList.add('active-card');
+            });
+            gridContainer.appendChild(card);
+        });
+    }
+
+    // Отображение подробной информации в панели
+    function showInfoForCategory(category) {
+        const rule = category.fullRule;
+        // Формируем контент с примерами в удобном формате
+        let examplesHtml = '';
+        if (rule.examples && rule.examples.length) {
+            examplesHtml = `<div class="info-example">📌 Примеры: ${rule.examples.join(' · ')}</div>`;
+        }
+        infoPanel.innerHTML = `
+            <h4>🎓 ${category.title}</h4>
+            <div class="rule-title">${rule.title}</div>
+            <div class="info-content">
+                ${rule.explanation.split('\n').map(para => `<p>${para}</p>`).join('')}
+                ${examplesHtml}
+            </div>
+            <div class="close-hint">✨ нажмите на пустое место, чтобы скрыть</div>
+        `;
+    }
+
+    // Сброс панели в исходное состояние (без активной карточки)
+    function resetToDefaultPanel() {
+        // снимаем активный класс со всех карточек
+        document.querySelectorAll('.rule-card').forEach(c => c.classList.remove('active-card'));
+        infoPanel.innerHTML = `
+            <h4>📌 выберите элемент</h4>
+            <div class="rule-title">Правило из схемы</div>
+            <div class="info-content">
+                <p>Кликните на одну из цветных карточек, чтобы увидеть правило, условия слитного / раздельного написания, а также примеры из реальных заданий ЕГЭ.</p>
+                <p>🎯 Подготовка к заданию №13 (орфография).</p>
+            </div>
+            <div class="close-hint">▼ нажмите на пустое место вне карточки, чтобы свернуть</div>
+        `;
+    }
+
+    // Обработчик клика вне карточек (глобальный) — скрываем панель-пояснение, но оставляем призыв
+    function handleOutsideClick(e) {
+        // Если клик произошёл внутри rule-card или внутри info-panel — не сбрасываем
+        const isRuleCard = e.target.closest('.rule-card');
+        const isInfoPanel = e.target.closest('#infoPanel');
+        // Если клик не по карточке и не по панели (и не по дочерним элементам панели) — сбрасываем
+        if (!isRuleCard && !isInfoPanel) {
+            resetToDefaultPanel();
+        }
+        // дополнительно: если клик на пустое место в .sketch-card, тоже сброс
+        // но условие выше работает отлично
+    }
+
+    // Инициализация: рендер, обработчики
+    function init() {
+        renderCards();
+        // Начальное состояние: панель уже содержит призыв
+        // При клике на document сработает, если нужно сбросить
+        document.addEventListener('click', handleOutsideClick);
+        // Небольшой фикс, чтобы клик внутри панели не закрывал её (условие !isInfoPanel уже защищает)
+        // дополнительно предотвращаем всплытие у infoPanel (необязательно, но для надёжности)
+        infoPanel.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    init();
+</script>
+</body>
+</html>
